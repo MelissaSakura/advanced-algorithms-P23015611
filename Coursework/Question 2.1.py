@@ -1,11 +1,5 @@
 def merge_sort(transactions):
-    """
-    Sort customer transactions using Merge Sort.
-    Sorting is based on transaction_id.
-    """
 
-    # Base case:
-    # If the list has 0 or 1 item, it is already sorted
     if len(transactions) <= 1:
         return transactions
 
@@ -26,7 +20,6 @@ def merge(left, right):
     i = 0
     j = 0
 
-    # Compare transaction_id from both lists
     while i < len(left) and j < len(right):
         if left[i]["transaction_id"] < right[j]["transaction_id"]:
             sorted_list.append(left[i])
@@ -35,12 +28,10 @@ def merge(left, right):
             sorted_list.append(right[j])
             j += 1
 
-    # Add remaining items from left list
     while i < len(left):
         sorted_list.append(left[i])
         i += 1
-
-    # Add remaining items from right list
+        
     while j < len(right):
         sorted_list.append(right[j])
         j += 1
